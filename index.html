@@ -1,80 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEC Login Page</title>
+<meta charset="UTF-8">
+<title>Car Animation</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #ff512f, #dd2476);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: skyblue;
+}
 
-        .login-box {
-            background: white;
-            padding: 25px;
-            width: 340px;
-            border-radius: 12px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.3);
-            text-align: center;
-        }
+/* road */
+.road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: #333;
+}
 
-        .logo {
-            width: 130px;
-            margin-bottom: 10px;
-        }
+/* car */
+.car {
+    position: absolute;
+    bottom: 80px;
+    left: -200px;
+    width: 150px;
+    transition: transform 0.1s;
+}
 
-        h2 {
-            margin-bottom: 15px;
-        }
+/* animation */
+@keyframes moveCar {
+    0% {
+        left: -200px;
+    }
+    100% {
+        left: 110%;
+    }
+}
 
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
-
-        button {
-            width: 95%;
-            padding: 10px;
-            background: #dd2476;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        button:hover {
-            background: #b81d5c;
-        }
-    </style>
+.car {
+    animation: moveCar 5s linear infinite;
+}
+</style>
 </head>
 
 <body>
 
-    <div class="login-box">
+<!-- Car Image -->
+<img class="car" src="https://cdn-icons-png.flaticon.com/512/2555/2555012.png">
 
-        <!-- YOUR COLLEGE LOGO -->
-        <img class="logo" src="logo.png" alt="APEC Logo">
-
-        <h2>Adhiparasakthi Engineering College</h2>
-        <h3>Login Page</h3>
-
-        <input type="text" placeholder="Username">
-        <input type="password" placeholder="Password">
-
-        <button>Login</button>
-
-    </div>
+<!-- Road -->
+<div class="road"></div>
 
 </body>
 </html>
